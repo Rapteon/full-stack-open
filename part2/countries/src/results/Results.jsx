@@ -1,4 +1,18 @@
+import { useState } from "react";
+import Country from "../country/Country";
+import CountryResult from "../country/CountryResult";
+
 const Results = ({ results }) => {
+  const [shownCountry, setShownCountry] = useState(null);
+
+  const handleShowToggle = (show, country) =>{ 
+    if (show) {
+      setShownCountry(country);
+    }
+    else {
+      setShownCountry(null);
+    }
+  }
   if (results === null) {
     return <div>Search for a country</div>;
   }
@@ -17,31 +31,16 @@ const Results = ({ results }) => {
 
   if (results.length === 1) {
     const result = results.at(0);
-    return (
-      <div>
-        <h1>{result.name.common}</h1>
-        <p>Capital {result.capital[0]}</p>
-        <p>Area {result.area}</p>
-        <h2>Languages</h2>
-        <ul>
-          {Object.keys(result.languages).map((lang) => (
-            <li key={lang}>{result.languages[lang]}</li>
-          ))}
-        </ul>
-        <img
-          style={{ maxWidth: "50%", border: "1px solid black" }}
-          src={result.flags.svg}
-          alt={`Flag of ${result.name.common}`}
-        />
-      </div>
-    );
+    return <Country data={result} />;
   }
 
   return (
     <div>
       {results.map((result) => (
-        <p key={result.name.common}>{result.name.common}</p>
+        // <p key={result.name.common}>{result.name.common}</p>
+        <CountryResult key={result.name.common} data={result} onShowToggle={(show) => handleShowToggle(show, result)}/>
       ))}
+      <Country data={shownCountry}/>
     </div>
   );
 };
