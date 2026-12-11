@@ -2,7 +2,7 @@ import { useState } from "react";
 
 const CountryResult = ({ data, onShowToggle }) => {
   const [showResult, setShowResult] = useState(false);
-  if (!Boolean(data)) {
+  if (!data) {
     return null;
   }
 

@@ -9,9 +9,7 @@ function App() {
   const [countries, setCountries] = useState(null);
   const [results, setResults] = useState(null);
   useEffect(() => {
-    // const ALL_COUNTRIES_ENDPOINT = "http://localhost:3000/all";
-    const ALL_COUNTRIES_ENDPOINT =
-      "https://studies.cs.helsinki.fi/restcountries/api/all";
+    const ALL_COUNTRIES_ENDPOINT = `${import.meta.env.VITE_COUNTRIES_DATA_URL}`;
     axios.get(ALL_COUNTRIES_ENDPOINT).then((response) => {
       setCountries(response.data);
     });

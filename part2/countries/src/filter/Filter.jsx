@@ -1,10 +1,5 @@
-import { useState } from "react";
-
 const Filter = (props) => {
-  const [value, setValue] = useState(null);
-
   const handleFilterChange = (event) => {
-    setValue(event.target.value);
     props?.onChange(event.target.value);
   };
 

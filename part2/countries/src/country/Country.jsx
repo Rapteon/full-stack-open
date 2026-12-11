@@ -1,11 +1,16 @@
+import Weather from "../weather/Weather";
+
 const Country = ({ data }) => {
-  if (!Boolean(data)) {
+  if (!data) {
     return null;
   }
+  const commonName = data.name.common;
+  const firstCapital = data.capital[0];
+
   return (
     <div>
-      <h1>{data.name.common}</h1>
-      <p>Capital {data.capital[0]}</p>
+      <h1>{commonName}</h1>
+      <p>Capital {firstCapital}</p>
       <p>Area {data.area}</p>
       <h2>Languages</h2>
       <ul>
@@ -16,8 +21,9 @@ const Country = ({ data }) => {
       <img
         style={{ maxWidth: "50%", border: "1px solid black" }}
         src={data.flags.svg}
-        alt={`Flag of ${data.name.common}`}
+        alt={`Flag of ${commonName}`}
       />
+      <Weather city={firstCapital} latlng={data.capitalInfo.latlng}/>
     </div>
   );
 };
