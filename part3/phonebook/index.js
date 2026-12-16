@@ -41,9 +41,19 @@ app.get("/api/persons/:id", (request, response) => {
   const id = request.params.id;
   const person = persons.find((p) => p.id == id);
   if (!person) {
-    response.status(404);
+    response.sendStatus(404);
   }
   response.json(person);
+});
+
+app.delete("/api/persons/:id", (request, response) => {
+  const id = request.params.id;
+  const personIndex = persons.findIndex((p) => p.id === id);
+  // If person has been found.
+  if (personIndex !== -1) {
+    persons.splice(personIndex, 1);
+  }
+  return response.sendStatus(204);
 });
 
 const PORT = 3001;
