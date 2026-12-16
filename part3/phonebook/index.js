@@ -56,6 +56,32 @@ app.delete("/api/persons/:id", (request, response) => {
   return response.sendStatus(204);
 });
 
+app.post("/api/persons", (request, response) => {
+  const generateId = () => {
+    const MAX_INT = Number.MAX_SAFE_INTEGER;
+    return String(Math.floor(Math.random() * MAX_INT));
+  };
+
+  const isValidPerson = (person) => {
+    return (
+      Object.hasOwn(person, "name") &&
+      Object.hasOwn(person, "number") &&
+      typeof person.name === "string" &&
+      typeof person.number === "string"
+    );
+  };
+  const person = request.body;
+
+  if (!isValidPerson(person)) {
+    response.sendStatus(400);
+  }
+  persons.push({
+    ...person,
+    id: generateId(),
+  });
+  response.sendStatus(200);
+});
+
 const PORT = 3001;
 
 app.listen(PORT, () => {
