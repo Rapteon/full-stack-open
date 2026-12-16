@@ -2,6 +2,6 @@ POST http://localhost:3001/api/persons
 Content-Type: application/json
 
 {
-    "name": "Joe Biden",
-    "number": "+1 202-456-1111"
+    "name": "Tim Berners Lee",
+    "number": "253-5702"
 }

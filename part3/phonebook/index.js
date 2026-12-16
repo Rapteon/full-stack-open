@@ -63,23 +63,54 @@ app.post("/api/persons", (request, response) => {
   };
 
   const isValidPerson = (person) => {
-    return (
-      Object.hasOwn(person, "name") &&
-      Object.hasOwn(person, "number") &&
-      typeof person.name === "string" &&
-      typeof person.number === "string"
-    );
+    const isValidName = (person) => {
+      const alreadyExists = (name) => {
+        return Boolean(persons.find((p) => p.name === name));
+      };
+      if (!Object.hasOwn(person, "name")) {
+        return { valid: false, reason: "missing name" };
+      }
+      if (typeof person.name !== "string") {
+        return { valid: false, reason: "expected a string name" };
+      }
+      if (alreadyExists(person.name)) {
+        return { valid: false, reason: "name already exists" };
+      }
+      return { valid: true, reason: "" };
+    };
+
+    const isValidNumber = (person) => {
+      if (!Object.hasOwn(person, "number")) {
+        return { valid: false, reason: "missing number" };
+      }
+      if (typeof person["number"] !== "string") {
+        return { valid: false, reason: "number should be a string" };
+      }
+      return { valid: true, reason: "" };
+    };
+
+    const nameValidity = isValidName(person);
+    if (!nameValidity.valid) {
+      return nameValidity;
+    }
+
+    const numberValidity = isValidNumber(person);
+    if (!numberValidity.valid) {
+      return numberValidity;
+    }
+
+    return { valid: true, reason: "" };
   };
   const person = request.body;
 
-  if (!isValidPerson(person)) {
-    response.sendStatus(400);
+  const personValidity = isValidPerson(person);
+  if (!personValidity.valid) {
+    return response.status(400).json({ error: personValidity.reason });
   }
-  persons.push({
-    ...person,
-    id: generateId(),
-  });
-  response.sendStatus(200);
+
+  const newPerson = { ...person, id: generateId() };
+  persons.push(newPerson);
+  return response.json(newPerson);
 });
 
 const PORT = 3001;
